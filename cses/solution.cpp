@@ -1,25 +1,21 @@
 #include<iostream>
-#include<cmath>
-#include<climits>
-#include<algorithm>
 #include<vector>
+
 using namespace std;
 
 int main(){
-    int n;
-    cin>>n;
-    vector<int> a(n), dp(n, INT_MAX);
-    for(int i=0 ; i<n; i++){
-        cin>>a[i];
-    }
-    dp[0]=0;
-    for(int i=1; i<n; i++){
-        if(i-1>=0){
-            dp[i]=min(dp[i], dp[i-1]+abs(a[i]-a[i-1]));
-        }
-        if(i-2>=0){
-            dp[i]=min(dp[i], dp[i-2]+abs(a[i]-a[i-2]));
+    int n , k ; 
+    cin>>n>>k;
+    vector<int> nums(k), dp(n+1);
+    for(int s=0 ; s<k; s++) cin>>nums[s];
+    dp[0]=1;
+    for(int i=1 ; i<=n; i++){
+        for(int j=0 ; j<k ; j++){
+                int num = nums[j];
+                if(i-num>=0){
+                    dp[i]=dp[i]+dp[i-num];
+                }
         }
     }
-    cout<<dp[n-1];
+    cout<<dp[n];
 }
