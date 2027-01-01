@@ -1,29 +1,26 @@
 #include<iostream>
+#include<algorithm>
 #include<vector>
 #define ll long long
 using namespace std;
 
 int main(){
-    int n, ans=0; 
-    cin>>n;
-    vector<int> dp(n,4);
-    int a[n][3];
-    for(int i=0; i<n ; i++){
-        cin>>a[i][0]>>a[i][1]>>a[i][2];
+    int n,k;
+    cin>>n>>k;
+    vector<ll> a(n+1), dp(n+1, INT_MAX);
+    for(int i=1 ; i<=n ; i++){
+        cin>>a[i];
     }
-    if(n==1){
-        dp[-1]=4;
-    }
-    for(int i=0 ; i<n; i++){
-        int max=0, ind=0;
-        for(int j=0 ; j<3 ; j++){
-            if(max<a[i][j] && dp[i-1]!=j){
-                max=a[i][j];
-                ind=j;
+    dp[1]=a[1];
+    for(int i=2 ; i<=n; i++){
+        for(int j=i-k; j<=i ; j++ ){
+            if(j>0){
+                int sum=min(a[i]-dp[j], dp[i]);
             }
+            dp[]
         }
-        dp[i]=ind;
-        ans+=max;
     }
-    cout<<ans;
+    if(dp[n]!=INT_MAX){
+        cout<<dp[n];
+    }
 }
